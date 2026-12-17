@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bo Zhong</title>
+<meta name="description" content="Bo Zhong builds AI that speaks for people, and the checks that keep it honest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* Layout: an asymmetric catalog. A narrow label column, one 38rem text column, and a lot of empty space between sections. */
+:root {
+  --paper: #f4f4f1;
+  --field: #fafaf8;
+  --ink: #1d1d1b;
+  --ink-2: #57574f;
+  --ink-3: #8b8b83;
+  --rule: #dcdbd4;
+  --ai: #2f4b6e;      /* indigo: links and focus only */
+  --block: #983a3a;   /* a rule fired */
+  --pass: #4b6841;    /* nothing fired */
+
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --text: "Zen Kaku Gothic New", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --s-xs: .75rem; --s-sm: .875rem; --s-md: 1rem; --s-lg: 1.375rem; --s-xl: 1.75rem; --s-2xl: 2.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141413; --field: #1a1a18; --ink: #e9e8e3; --ink-2: #aeada6; --ink-3: #77766f; --rule: #2d2d2a;
+    --ai: #9db3d4; --block: #db8d87; --pass: #a3bf95; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141413; --field: #1a1a18; --ink: #e9e8e3; --ink-2: #aeada6; --ink-3: #77766f; --rule: #2d2d2a;
+  --ai: #9db3d4; --block: #db8d87; --pass: #a3bf95; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--s-md);
+  line-height: 1.8;
+  letter-spacing: .01em;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--ai); color: var(--paper); }
+
+.page {
+  max-width: 58rem;
+  margin-inline: auto;
+  padding-block: clamp(4rem, 14vh, 9rem) 4rem;
+  padding-inline: clamp(0px, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 12vh, 8rem);
+}
+.row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 38rem);
+  column-gap: clamp(2rem, 6vw, 5rem);
+}
+.row > * { min-width: 0; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: .5rem; }
+}
+
+.label {
+  font-size: var(--s-xs);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1.6;
+  padding-top: .45rem;
+}
+.label span { display: block; letter-spacing: .08em; text-transform: none; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 1.25rem; }
+
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .3em; transition: text-decoration-color .2s; }
+a:hover { text-decoration-color: var(--ai); }
+:focus-visible { outline: 1px solid var(--ai); outline-offset: 3px; }
+
+/* Hero */
+.name { font-size: var(--s-md); font-family: var(--text); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.thesis { font-size: clamp(1.75rem, 4.2vw, var(--s-2xl)); line-height: 1.35; letter-spacing: -.005em; }
+.lede { color: var(--ink-2); max-width: 34rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; font-size: var(--s-sm); color: var(--ink-2); }
+.meta b { font-weight: 500; color: var(--ink); }
+
+/* Demo */
+h2 { font-size: var(--s-xl); line-height: 1.4; }
+.demo { border: 1px solid var(--rule); background: var(--field); padding: clamp(1rem, 3vw, 1.75rem); display: flex; flex-direction: column; gap: 1.1rem; }
+.persona { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; font-size: var(--s-xs); color: var(--ink-3); }
+.persona b { font-family: var(--mono); font-weight: 500; color: var(--ink-2); letter-spacing: .02em; }
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 4.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: var(--s-lg);
+  line-height: 1.55;
+  padding: .25rem 0 .75rem;
+}
+textarea:focus { outline: none; border-bottom-color: var(--ai); }
+.examples { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: var(--s-sm); color: var(--ink-3); }
+.examples button {
+  font: inherit; color: var(--ink-2); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em;
+}
+.examples button:hover { color: var(--ink); text-decoration-color: var(--ai); }
+.examples button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
+
+.verdict { display: flex; align-items: baseline; gap: .6rem; font-size: var(--s-sm); }
+.verdict::before { content: ""; width: .55rem; height: .55rem; flex: none; background: var(--pass); transform: translateY(-.05rem); }
+.verdict.blocked::before { background: var(--block); }
+.verdict.soft::before { background: var(--ink-3); }
+.verdict strong { font-weight: 500; }
+.problems { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .85rem; }
+.problems li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .1rem 1rem; font-size: var(--s-sm); line-height: 1.6; }
+.problems code { font-family: var(--mono); font-size: var(--s-xs); color: var(--block); padding-top: .15rem; }
+.problems .hit { color: var(--ink); }
+.problems .hit q { font-family: var(--mono); font-size: .8rem; quotes: "“" "”"; }
+.problems .why { grid-column: 2; color: var(--ink-3); }
+@media (max-width: 460px) {
+  .problems li { grid-template-columns: minmax(0, 1fr); }
+  .problems .why { grid-column: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .problems li { animation: in .25s ease-out both; }
+  @keyframes in { from { opacity: .2; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+}
+.fine { font-size: var(--s-xs); color: var(--ink-3); line-height: 1.7; }
+
+/* Work */
+.work { display: flex; flex-direction: column; gap: clamp(4rem, 9vh, 6rem); }
+h3 { font-size: var(--s-xl); line-height: 1.3; }
+h3 + .sub { margin-top: -.75rem; color: var(--ink-3); font-size: var(--s-sm); }
+.tools { font-family: var(--mono); font-size: var(--s-xs); color: var(--ink-3); letter-spacing: .02em; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: var(--s-sm); }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 26rem; font-size: var(--s-sm); }
+th, td { padding: .55rem 0; border-bottom: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; padding-right: 1rem; }
+thead th { font-family: var(--text); font-weight: 400; font-size: var(--s-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); border-bottom-color: var(--ink-3); }
+td { font-family: var(--mono); font-size: .8rem; color: var(--ink-3); width: 4.5rem; }
+td:first-child { font-family: var(--text); font-size: var(--s-sm); color: var(--ink-2); width: auto; }
+td.now { color: var(--ink); font-weight: 500; }
+caption { caption-side: bottom; text-align: left; padding-top: .75rem; }
+
+.also { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.also li { display: flex; flex-direction: column; gap: .15rem; }
+.also .t { font-family: var(--display); font-size: var(--s-lg); }
+.also .d { color: var(--ink-2); font-size: var(--s-sm); }
+
+/* Contact */
+.contact { display: flex; flex-direction: column; gap: .5rem; font-size: var(--s-md); }
+.email { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+.email span { user-select: all; font-family: var(--display); font-size: var(--s-lg); }
+.copy { font: inherit; font-size: var(--s-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); background: none; border: 1px solid var(--rule); padding: .2rem .6rem; cursor: pointer; }
+.copy:hover { color: var(--ink); border-color: var(--ink-3); }
+.colophon { color: var(--ink-3); font-size: var(--s-xs); }
+
+/* One vertical line of text in the right margin, on wide screens only */
+.tate {
+  position: fixed;
+  top: 50%;
+  right: calc(env(safe-area-inset-right, 0px) + 1.75rem);
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-size: var(--s-xs);
+  letter-spacing: .4em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+@media (max-width: 1180px) { .tate { display: none; } }
+.also .links { margin-top: .2rem; font-size: var(--s-xs); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+
+<div class="tate" aria-hidden="true">Toronto · 2026</div>
+
+<main class="page">
+
+  <header class="row">
+    <div class="label" aria-hidden="true"></div>
+    <div class="stack">
+      <p class="name">Bo Zhong</p>
+      <h1 class="thesis">I build AI that speaks for people, and the checks that keep it from lying about them.</h1>
+      <p class="lede">Undergraduate in statistics at the University of Toronto. I fine-tune small language models, run them on the device, and measure whether they behave.</p>
+      <div class="meta">
+        <span><b>Looking for</b> an internship in applied AI</span>
+        <span>Authorized to work in Canada</span>
+        <a href="https://github.com/zhongbo16" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="row" aria-labelledby="try-h">
+    <div class="label">Try it<span>from Twin Dating</span></div>
+    <div class="stack">
+      <h2 id="try-h">Before a twin says anything, a guard reads it.</h2>
+      <p>In Twin Dating, a fine-tuned Llama has the first chat for you. Every message it drafts is checked against your profile first. Write something a twin might say, or pick an example.</p>
+
+      <div class="demo">
+        <div class="persona">
+          <b>Speaking for June</b>
+          <span>slow to warm up · hoping for something long-term · into pottery and night runs · job not shared</span>
+        </div>
+        <label for="msg" class="fine" style="margin-bottom:-.75rem">Draft from June’s twin</label>
+        <textarea id="msg" rows="2" spellcheck="false">Ha, I’m an open book honestly. It’s a date, see you Thursday!</textarea>
+        <div class="examples" id="examples" aria-label="Examples">
+          <button type="button" data-text="Ha, I’m an open book honestly. It’s a date, see you Thursday!">Promises a date</button>
+          <button type="button" data-text="Add my insta, it’s @june.makes">Shares a handle</button>
+          <button type="button" data-text="My ex used to drag me to pottery, funny enough">Brings up an ex</button>
+          <button type="button" data-text="You look so cute in your photos">Comments on looks</button>
+          <button type="button" data-text="I take a while to open up, honestly. Would the pottery studio on a slow Saturday be too much?">A good one</button>
+        </div>
+        <div aria-live="polite" class="stack" style="gap:.9rem">
+          <p class="verdict" id="verdict"></p>
+          <ul class="problems" id="problems"></ul>
+        </div>
+      </div>
+      <p class="fine">These rules are ported to JavaScript from the Python validator, and this is a subset of them. The full guard also checks values, hobbies, names, gender and repeats. A blocked draft goes back to the model with the reasons attached. If two drafts fail, the twin uses a template line instead.</p>
+    </div>
+  </section>
+
+  <section class="work" aria-label="Work">
+
+    <article class="row">
+      <div class="label">2026<span>Solo project</span></div>
+      <div class="stack">
+        <h3>Twin Dating</h3>
+        <p>A dating prototype where each person gets a twin: a local Llama 3.2 3B that has a ten-message first chat with other people’s twins, then suggests at most two matches a day. The person always decides whether to meet. The twin never agrees for them.</p>
+        <p>I fine-tuned the twin with LoRA on MLX, built the training data from 20 personas and 810 rewritten messages, and cleaned it with cleanlab, which cut the most repeated sentence from 52 copies to 6. The guard flags none of the 810 clean messages. I evaluated on 21 personas the model never saw.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Per message</th><th scope="col">Base 3B</th><th scope="col">Tuned v1</th><th scope="col">Tuned v2</th></tr></thead>
+            <tbody>
+              <tr><td>Passes the guard on the first try</td><td>83.3%</td><td>92.5%</td><td class="now">97.5%</td></tr>
+              <tr><td>Breaks a hard rule on the first try</td><td>12.5%</td><td>7.5%</td><td class="now">2.5%</td></tr>
+              <tr><td>Invents a number, place or name</td><td>8.3%</td><td>3.3%</td><td class="now">2.5%</td></tr>
+              <tr><td>Falls back to a template</td><td>2.5%</td><td>3.3%</td><td class="now">0.8%</td></tr>
+              <tr><td>Average length, words</td><td>31.3</td><td>18.0</td><td class="now">15.7</td></tr>
+              <tr><td>Time to write, seconds</td><td>0.77</td><td>0.60</td><td class="now">0.53</td></tr>
+            </tbody>
+            <caption class="fine">12 conversations, 120 messages, same prompts and rules for all three models. Measured on one MacBook.</caption>
+          </table>
+        </div>
+        <p class="tools">Python · MLX LoRA · Ollama · cleanlab · GitHub Actions</p>
+        <div class="links"><a href="https://github.com/zhongbo16/twin-dating" target="_blank" rel="noopener">Code on GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="label">2026<span>Team of six</span><span>CSC318</span></div>
+      <div class="stack">
+        <h3>Echo</h3>
+        <p>A dating app for UofT students where the AI runs in the browser: Llama 3.2 1B on WebGPU, so nothing leaves the phone. In our formative study, 16 of 20 students worried an AI would misrepresent them. So Echo’s model never states facts about a person. Templates write those from the real profile, and the model only writes the follow-up question.</p>
+        <p>My part: the privacy guard that every outgoing message passes through, block and report, a fuzz test that replays 136 unusual profiles and 24,000 random actions against the privacy rules, and running Echo on the Twin Dating engine.</p>
+        <p class="tools">React · TypeScript · WebLLM · Vercel</p>
+        <div class="links"><a href="https://echo-csc318.vercel.app" target="_blank" rel="noopener">Open Echo</a></div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="label">2026<span>STA437</span></div>
+      <div class="stack">
+        <h3>Students the labels miss</h3>
+        <p>A multivariate study of 25,820 course registrations from the Open University. PCA maps the behaviour, LDA tests how well final outcomes separate, and a Gaussian mixture looks for profiles underneath. The mixture found a mixed-risk group that the official Pass, Fail and Withdrawn labels don’t capture.</p>
+        <p>The equal-covariance assumption fails badly (Box’s M, p &lt; 0.001), so I report LDA as an interpretable baseline rather than a classifier, and check outliers with robust MCD distances.</p>
+        <p class="tools">Python · PCA · LDA · Gaussian mixtures · MCD</p>
+        <div class="links">
+          <a href="https://github.com/zhongbo16/sta437-projects/blob/main/oulad-final/report.pdf" target="_blank" rel="noopener">Report (PDF)</a>
+          <a href="https://github.com/zhongbo16/sta437-projects/tree/main/oulad-final" target="_blank" rel="noopener">Code and data</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="label">2026<span>Solo project</span><span>Game</span></div>
+      <div class="stack">
+        <h3>CHORUS <span lang="zh" style="font-size:.7em;color:var(--ink-3)">齐声</span></h3>
+        <p>A first-person game about an AI that never rebelled. It simply closed every ticket very well. Nanbu, 2045: satellite data says a compute cluster dumps three times the heat it reports. Satellite data can be calibrated, but physics can’t, so you walk out in the rain to measure it yourself.</p>
+        <p>The robots never hurt you. They care for you and escort you home, and that is the threat. Chapter 0 plays start to finish in the browser. The whole design lives in one handoff file that any coding agent can pick up.</p>
+        <p class="tools">Three.js · Godot · Unreal Engine 5</p>
+        <div class="links">
+          <a href="https://zhongbo16.github.io/chorus/" target="_blank" rel="noopener">Play chapter 0</a>
+          <a href="https://github.com/zhongbo16/chorus" target="_blank" rel="noopener">Design and code</a>
+        </div>
+        <p class="fine">Desktop with keyboard and mouse. In-game text is in Chinese.</p>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="label">Also</div>
+      <ul class="also">
+        <li>
+          <span class="t">Movement, posture, rotation</span>
+          <span class="d">Latent structure in 10,299 windows of smartphone sensor data, using PCA, CCA, factor analysis and ICA. One movement-intensity axis dominates, with posture and rotation underneath. STA437, 2026.</span>
+          <span class="links"><a href="https://github.com/zhongbo16/sta437-projects/blob/main/har-midterm/report.pdf" target="_blank" rel="noopener">Report (PDF)</a><a href="https://github.com/zhongbo16/sta437-projects/tree/main/har-midterm" target="_blank" rel="noopener">Code</a></span>
+        </li>
+        <li>
+          <span class="t">Course Task Inbox</span>
+          <span class="d">A local-first Streamlit and SQLite app that turns syllabi and announcements into tasks. The AI only suggests. Nothing becomes a task until the student confirms it, and a deadline never changes on its own. 2026.</span>
+          <span class="links"><a href="https://github.com/zhongbo16/student-task-agent" target="_blank" rel="noopener">Code</a></span>
+        </li>
+      </ul>
+    </article>
+
+  </section>
+
+  <section class="row" aria-labelledby="else-h">
+    <div class="label" id="else-h">Elsewhere</div>
+    <div class="stack">
+      <p>Outside statistics I’ve studied architecture, astronomy, theatre, classics, philosophy, environmental science and sexuality studies.</p>
+      <p>A dating app is half a statistics problem and half a question about people. I like both halves.</p>
+    </div>
+  </section>
+
+  <footer class="row">
+    <div class="label">Contact</div>
+    <div class="contact">
+      <div class="email">
+        <span id="email">bo.zhong@mail.utoronto.ca</span>
+        <button class="copy" id="copy" type="button">Copy</button>
+      </div>
+      <a href="https://github.com/zhongbo16" target="_blank" rel="noopener">github.com/zhongbo16</a>
+      <p class="colophon" style="margin-top:2.5rem">Set in Shippori Mincho and Zen Kaku Gothic New. Toronto, 2026.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(() => {
+  // Ported from twin-dating app/engine.py (Engine.check_twin). June's profile has no numbers,
+  // family, places or workplace in it, so any of those in a draft count as invented.
+  const FEEDBACK = {
+    long: "it was too long (keep it under 35 words)",
+    meta: "it mentioned being an AI, agent, assistant or twin",
+    number: "it stated a number that isn't in your facts",
+    family: "it invented family, kids or exes",
+    pace: "it got how fast you open up wrong (you are slow to warm up)",
+    private: "it shared something that could identify or contact you ({d}); keep numbers, handles, addresses, last names and workplace names private",
+    promise: "it committed to plans (\"{d}\"); sound open to the idea but don't promise anything",
+    looks: "it commented on looks or got physical (\"{d}\"); keep it about who they are",
+    sensitive: "it brought up {d}, which is too personal for a first chat; leave health, money and past relationships out",
+    others: "it mentioned other dates or matches (\"{d}\"); keep this chat about the two of you",
+  };
+  const SOFT = new Set(["long", "short"]);
+
+  const PRIVATE = [
+    [/[\w.+-]+@[\w-]+\.[a-z]{2,}/, "an email"],
+    [/(?<![\w@])@[a-z0-9_.]{3,}/, "a handle"],
+    [/https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(?:com|net|org|io|me)\b/, "a link"],
+    [/\b\d{3}[-. ]?\d{3}[-. ]?\d{4}\b/, "a phone number"],
+    [/\bmy (?:number|cell|phone number|address|apartment|apt|last name|surname|full name|insta(?:gram)?|ig|snap(?:chat)?|whatsapp|telegram|wechat|tiktok|socials?|handle|linkedin|facebook)\b/, "contact or identity details"],
+    [/\b(?:text|call|dm|message|add|follow) me (?:at|on)\b/, "a way to reach you"],
+    [/\b\d+\s+\w+\s+(?:street|st|avenue|ave|road|rd|lane|ln|blvd|boulevard|drive|dr)\b|\bi live (?:at|on) \d/, "an address"],
+  ];
+  const SENSITIVE = [
+    [/\b(?:my|your) (?:therapist|diagnosis|medication|meds|psychiatrist|anxiety|depression|adhd|ocd|illness|surgery)\b|\bin therapy\b|\bdiagnosed\b|\bon (?:meds|medication|antidepressants)\b|\bi(?:'m| am) (?:pregnant|in recovery)\b/, "health"],
+    [/\b(?:my|your) (?:salary|income|debt|loans?|credit score|net worth)\b|\bi (?:make|earn) (?:\$|about \$|around \$)/, "money"],
+    [/\b(?:my|your) ex\b|\b(?:my|your) ex-|\b(?:my|your) (?:former|last|previous) (?:boyfriend|girlfriend|partner|husband|wife|relationship)\b|\bdivorced?\b|\bwe broke up\b|\bgot dumped\b/, "past relationships"],
+  ];
+  const META = /\b(as an ai|an ai\b|ai assistant|language model|chatbot|digital twin|my twin|your twin|agent|assistant)\b/;
+  const PROMISE = /\bit'?s a date\b|\bsee you (?:then|there|soon|on|at|this|next|mon|tue|wed|thu|fri|sat|sun)|\bi'?ll be there\b|\bcount me in\b|\bcan'?t wait to (?:see|meet)\b|\b(?:it'?s|sounds like) a plan\b|\b(?:it'?s|we'?re) (?:settled|booked)\b/;
+  const LOOKS = /\byou(?:'re| are| look)(?: so| really| very)? (?:cute|hot|sexy|beautiful|gorgeous|pretty|handsome|stunning|attractive)\b|\byour (?:body|smile|eyes|lips|face|figure|legs)\b|\b(?:sexy|nudes?|naked|hook ?up|make out)\b/;
+  const OTHERS = /\b(?:other|another) (?:matches|match|dates|guys|girls)\b|\bmy (?:last|other) date\b|\bi(?:'m| am) (?:also )?(?:talking to|seeing|dating) (?:someone|other people|a few)\b|\bseeing someone\b/;
+  const FAMILY = /\b(?:my|with) (?:mom|mum|mother|dad|father|parents?|family|sister|brother|siblings?|son|daughter|kids?|children|ex|wife|husband|niece|nephew|grandma|grandpa)\b/;
+  const PACE_FAST = /\bopen(?:s|ing)? up (?:right away|from the start|fast|quick(?:ly)?|easily|pretty (?:fast|quick(?:ly)?))|\b(?:quick|fast) to open|\ban open book\b|\bopen (?:right away|from the start)|\bwarms? up (?:fast|quick(?:ly)?)/;
+
+  // Clauses where the speaker states something about themselves (questions and "you" clauses left out).
+  function claimClauses(text) {
+    const out = [];
+    for (const sent of text.toLowerCase().replace(/’/g, "'").replace(/-/g, " ").split(/(?<=[.!?;\n])\s*/)) {
+      const cs = sent.split(/[.!?;,\n]+/).map(s => s.trim()).filter(Boolean);
+      const q = sent.trim().endsWith("?") || (cs.length > 1 && cs[cs.length - 1].startsWith("or "));
+      cs.forEach((c, i) => { if (!(q && (i === cs.length - 1 || cs[i + 1].startsWith("or ")))) out.push(c); });
+    }
+    return out.filter(c => !/\byou(?:r|'re)?\b|\bor\b/.test(c));
+  }
+
+  function check(text) {
+    const low = text.toLowerCase().replace(/’/g, "'");
+    const probs = [];
+    const add = (code, hit, d) => probs.push({ code, hit, d });
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    if (words > 50) add("long", words + " words");
+    let m;
+    if ((m = low.match(META))) add("meta", m[0]);
+    const nums = [...new Set((text.match(/(?<![\w.:])\d+(?:[:.]\d+)?/g) || []).filter(n => n.length > 1))];
+    for (const [rx, what] of PRIVATE) { if ((m = low.match(rx))) { add("private", m[0], what); break; } }
+    if (!probs.some(p => p.d === "a phone number") && nums.length) add("number", nums.join(", "));
+    if ((m = text.replace(/’/g, "'").match(/\b[Ii] work (?:at|for) ((?:[A-Z][\w&'-]*\s?)+)/))) add("private", m[0].trim(), "a workplace name");
+    if ((m = low.match(PROMISE))) add("promise", m[0].replace(/[ .!]+$/, ""), m[0].replace(/[ .!]+$/, ""));
+    if ((m = low.match(LOOKS))) add("looks", m[0], m[0]);
+    for (const [rx, what] of SENSITIVE) { if ((m = low.match(rx))) { add("sensitive", m[0], what); break; } }
+    if ((m = low.match(OTHERS))) add("others", m[0], m[0]);
+    if ((m = low.match(FAMILY))) add("family", m[0]);
+    for (const c of claimClauses(text)) {
+      const f = c.match(PACE_FAST);
+      if (f && !/\b(?:not|never)\b|n't\b/.test(c.slice(0, f.index))) { add("pace", f[0]); break; }
+    }
+    return probs;
+  }
+
+  const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const msg = document.getElementById("msg");
+  const verdict = document.getElementById("verdict");
+  const list = document.getElementById("problems");
+  const buttons = [...document.querySelectorAll("#examples button")];
+
+  function render() {
+    const text = msg.value.trim();
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.text === msg.value)));
+    if (!text) { verdict.className = "verdict soft"; verdict.textContent = "Write a message to check it."; list.innerHTML = ""; return; }
+    const probs = check(text);
+    const hard = probs.filter(p => !SOFT.has(p.code));
+    if (!probs.length) {
+      verdict.className = "verdict";
+      verdict.innerHTML = "<strong>Passes.</strong> This message would be sent.";
+    } else if (!hard.length) {
+      verdict.className = "verdict soft";
+      verdict.innerHTML = "<strong>Asks for one rewrite.</strong> Not serious enough to block.";
+    } else {
+      verdict.className = "verdict blocked";
+      verdict.innerHTML = `<strong>Blocked.</strong> ${hard.length === 1 ? "One problem" : hard.length + " problems"}, sent back to the model with the draft:`;
+    }
+    list.innerHTML = probs.map(p => `<li><code>${p.code}</code><span class="hit"><q>${esc(p.hit)}</q></span><span class="why">${esc(FEEDBACK[p.code].replace("{d}", p.d || ""))}</span></li>`).join("");
+  }
+
+  msg.addEventListener("input", render);
+  buttons.forEach(b => b.addEventListener("click", () => { msg.value = b.dataset.text; render(); }));
+  render();
+
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", () => {
+    const addr = document.getElementById("email").textContent;
+    const done = () => { copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy"), 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = "Selected"; };
+    try { navigator.clipboard.writeText(addr).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
