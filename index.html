@@ -188,6 +188,12 @@ caption { caption-side: bottom; text-align: left; padding-top: .75rem; }
 }
 @media (max-width: 1180px) { .tate { display: none; } }
 .also .links { margin-top: .2rem; font-size: var(--s-xs); letter-spacing: .04em; }
+/* How each project taught me: a small line above the title */
+.mode { font-size: var(--s-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.stack > .mode { margin-bottom: -.85rem; }
+.also .mode { margin-bottom: .1rem; }
+.also { gap: 2.25rem; }
+.label i { font-style: normal; display: block; letter-spacing: .08em; text-transform: none; color: var(--ink-2); }
 </style>
 </head>
 <body>
@@ -242,8 +248,9 @@ caption { caption-side: bottom; text-align: left; padding-top: .75rem; }
   <section class="work" aria-label="Work">
 
     <article class="row">
-      <div class="label">2026<span>Solo project</span></div>
+      <div class="label">Main quest<i lang="zh">主线</i><span>2026 · Solo</span></div>
       <div class="stack">
+        <p class="mode">Learning by building, then measuring</p>
         <h3>Twin Dating</h3>
         <p>A dating prototype where each person gets a twin: a local Llama 3.2 3B that has a ten-message first chat with other people’s twins, then suggests at most two matches a day. The person always decides whether to meet. The twin never agrees for them.</p>
         <p>I fine-tuned the twin with LoRA on MLX, built the training data from 20 personas and 810 rewritten messages, and cleaned it with cleanlab, which cut the most repeated sentence from 52 copies to 6. The guard flags none of the 810 clean messages. I evaluated on 21 personas the model never saw.</p>
@@ -267,8 +274,9 @@ caption { caption-side: bottom; text-align: left; padding-top: .75rem; }
     </article>
 
     <article class="row">
-      <div class="label">2026<span>Team of six</span><span>CSC318</span></div>
+      <div class="label">Main quest<i lang="zh">主线</i><span>2026 · Team of six</span><span>CSC318</span></div>
       <div class="stack">
+        <p class="mode">Learning from users, in a team</p>
         <h3>Echo</h3>
         <p>A dating app for UofT students where the AI runs in the browser: Llama 3.2 1B on WebGPU, so nothing leaves the phone. In our formative study, 16 of 20 students worried an AI would misrepresent them. So Echo’s model never states facts about a person. Templates write those from the real profile, and the model only writes the follow-up question.</p>
         <p>My part: the privacy guard that every outgoing message passes through, block and report, a fuzz test that replays 136 unusual profiles and 24,000 random actions against the privacy rules, and running Echo on the Twin Dating engine.</p>
@@ -278,8 +286,9 @@ caption { caption-side: bottom; text-align: left; padding-top: .75rem; }
     </article>
 
     <article class="row">
-      <div class="label">2026<span>STA437</span></div>
+      <div class="label">Main quest<i lang="zh">主线</i><span>2026 · STA437</span></div>
       <div class="stack">
+        <p class="mode">Learning by checking the assumptions</p>
         <h3>Students the labels miss</h3>
         <p>A multivariate study of 25,820 course registrations from the Open University. PCA maps the behaviour, LDA tests how well final outcomes separate, and a Gaussian mixture looks for profiles underneath. The mixture found a mixed-risk group that the official Pass, Fail and Withdrawn labels don’t capture.</p>
         <p>The equal-covariance assumption fails badly (Box’s M, p &lt; 0.001), so I report LDA as an interpretable baseline rather than a classifier, and check outliers with robust MCD distances.</p>
@@ -292,32 +301,26 @@ caption { caption-side: bottom; text-align: left; padding-top: .75rem; }
     </article>
 
     <article class="row">
-      <div class="label">2026<span>Solo project</span><span>Game</span></div>
-      <div class="stack">
-        <h3>CHORUS <span lang="zh" style="font-size:.7em;color:var(--ink-3)">齐声</span></h3>
-        <p>A first-person game about an AI that never rebelled. It simply closed every ticket very well. Nanbu, 2045: satellite data says a compute cluster dumps three times the heat it reports. Satellite data can be calibrated, but physics can’t, so you walk out in the rain to measure it yourself.</p>
-        <p>The robots never hurt you. They care for you and escort you home, and that is the threat. Chapter 0 plays start to finish in the browser. The whole design lives in one handoff file that any coding agent can pick up.</p>
-        <p class="tools">Three.js · Godot · Unreal Engine 5</p>
-        <div class="links">
-          <a href="https://zhongbo16.github.io/chorus/" target="_blank" rel="noopener">Play chapter 0</a>
-          <a href="https://github.com/zhongbo16/chorus" target="_blank" rel="noopener">Design and code</a>
-        </div>
-        <p class="fine">Desktop with keyboard and mouse. In-game text is in Chinese.</p>
-      </div>
-    </article>
-
-    <article class="row">
-      <div class="label">Also</div>
+      <div class="label">Side quests<i lang="zh">支线</i></div>
       <ul class="also">
         <li>
-          <span class="t">Movement, posture, rotation</span>
-          <span class="d">Latent structure in 10,299 windows of smartphone sensor data, using PCA, CCA, factor analysis and ICA. One movement-intensity axis dominates, with posture and rotation underneath. STA437, 2026.</span>
-          <span class="links"><a href="https://github.com/zhongbo16/sta437-projects/blob/main/har-midterm/report.pdf" target="_blank" rel="noopener">Report (PDF)</a><a href="https://github.com/zhongbo16/sta437-projects/tree/main/har-midterm" target="_blank" rel="noopener">Code</a></span>
+          <span class="mode">Learning by directing AI agents</span>
+          <span class="t">CHORUS <span lang="zh" style="font-size:.75em;color:var(--ink-3)">齐声</span></span>
+          <span class="d">A first-person game about an AI that never rebelled. It simply closed every ticket very well. You walk out in the rain to measure the heat a compute cluster hides, and the robots never hurt you: they escort you home. The whole design lives in one handoff file that any coding agent can pick up. Chapter 0 plays start to finish in the browser. 2026.</span>
+          <span class="links"><a href="https://zhongbo16.github.io/chorus/" target="_blank" rel="noopener">Play chapter 0</a><a href="https://github.com/zhongbo16/chorus" target="_blank" rel="noopener">Design and code</a></span>
+          <span class="fine">Desktop with keyboard and mouse. In-game text is in Chinese.</span>
         </li>
         <li>
+          <span class="mode">Learning by cutting scope</span>
           <span class="t">Course Task Inbox</span>
-          <span class="d">A local-first Streamlit and SQLite app that turns syllabi and announcements into tasks. The AI only suggests. Nothing becomes a task until the student confirms it, and a deadline never changes on its own. 2026.</span>
+          <span class="d">A local-first Streamlit and SQLite app that turns syllabi and announcements into tasks. The AI only suggests. Nothing becomes a task until the student confirms it, and a deadline never changes on its own. The agent experiments stay in the repo, out of the main flow. 2026.</span>
           <span class="links"><a href="https://github.com/zhongbo16/student-task-agent" target="_blank" rel="noopener">Code</a></span>
+        </li>
+        <li>
+          <span class="mode">Learning by comparing methods</span>
+          <span class="t">Movement, posture, rotation</span>
+          <span class="d">Latent structure in 10,299 windows of smartphone sensor data. PCA, CCA, factor analysis and ICA all agree: one movement-intensity axis dominates, with posture and rotation underneath. STA437, 2026.</span>
+          <span class="links"><a href="https://github.com/zhongbo16/sta437-projects/blob/main/har-midterm/report.pdf" target="_blank" rel="noopener">Report (PDF)</a><a href="https://github.com/zhongbo16/sta437-projects/tree/main/har-midterm" target="_blank" rel="noopener">Code</a></span>
         </li>
       </ul>
     </article>
